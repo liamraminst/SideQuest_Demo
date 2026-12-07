@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07080a">
+  <meta name="description" content="Side Quest: one-time help for Georgia Tech student orgs and local businesses, matched with a student and reviewed by our team.">
+  <title>Side Quest · One-time help, close to campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#home" aria-label="Side Quest home">
+        <span class="brand-mark">SQ</span>
+        <span class="brand-word">Side Quest</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#gigs" data-route="gigs">Find a gig</a>
+        <a href="#post" data-route="post">Post a task</a>
+        <a href="#review" data-route="review">Company review <span class="badge" id="review-count" hidden>0</span></a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="#post">Post a task</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="demo-banner">Demo prototype: listings and students are fictional, the AI is simulated, and no one is contacted or charged.</div>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="view" data-view="home">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="dot"></span> Atlanta · Georgia Tech</span>
+            <h1>One-time help,<br><span class="grad">matched fast.</span></h1>
+            <p class="lede">Student orgs and local businesses describe what they need. Our assistant writes a clear posting, suggests pay, and proposes a student. Our team checks every match before it goes out.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#post">Post a task <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost btn-lg" href="#gigs">Browse gigs</a>
+            </div>
+            <dl class="stats">
+              <div><dt id="stat-open">0</dt><dd>open gigs</dd></div>
+              <div><dt id="stat-students">0</dt><dd>students in pool</dd></div>
+              <div><dt>48h</dt><dd>match target*</dd></div>
+            </dl>
+            <p class="fineprint">*Target we are testing, not a guarantee.</p>
+          </div>
+          <div class="hero-card" aria-hidden="true">
+            <div class="hc-head"><span class="pill pill-violet">AI draft</span><span class="muted">just now</span></div>
+            <h3>Event setup crew for Friday mixer</h3>
+            <p class="muted">Klaus Atrium · Fri 4–7 PM · 2 students</p>
+            <div class="chips"><span>Event setup</span><span>Lifting</span><span>Reliable</span></div>
+            <div class="hc-pay"><span>Suggested pay</span><strong>$45–$60</strong></div>
+            <div class="hc-match">
+              <div class="avatar" style="--h:200">MJ</div>
+              <div><strong>Maya J.</strong><span class="muted">92% fit · 6 past gigs</span></div>
+              <span class="pill pill-amber">Awaiting review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p class="muted">Four steps from need to approved match.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-n">1</span><h3>Describe the task</h3><p>What, when, where, and a rough budget. Plain language is fine.</p></li>
+          <li><span class="step-n">2</span><h3>Assistant drafts it</h3><p>A clear posting with skills needed and a suggested pay range.</p></li>
+          <li><span class="step-n">3</span><h3>Student proposed</h3><p>We rank students by skills, availability, and track record.</p></li>
+          <li><span class="step-n">4</span><h3>Company review</h3><p>A person on our team reviews every match before anyone is introduced.</p></li>
+        </ol>
+      </div>
+
+      <div class="container section">
+        <div class="section-head row">
+          <div><h2>Popular categories</h2><p class="muted">What orgs and shops near campus ask for most.</p></div>
+          <a class="link" href="#gigs">See all gigs →</a>
+        </div>
+        <div class="cats" id="home-cats"></div>
+      </div>
+
+      <div class="container section">
+        <div class="cta-band">
+          <div>
+            <h2>Need a hand this week?</h2>
+            <p>Posting takes about a minute. You see the draft before anything is shared.</p>
+          </div>
+          <a class="btn btn-light btn-lg" href="#post">Post a task →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIGS -->
+    <section class="view" data-view="gigs" hidden>
+      <div class="container page">
+        <div class="page-head">
+          <div>
+            <h1>Find a gig</h1>
+            <p class="muted">Short, one-time tasks from student orgs and local businesses.</p>
+          </div>
+        </div>
+        <div class="filters">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="f-q" type="search" placeholder="Search tasks, skills, places" aria-label="Search">
+          </label>
+          <select id="f-cat" aria-label="Category"><option value="">All categories</option></select>
+          <select id="f-pay" aria-label="Minimum pay">
+            <option value="0">Any pay</option>
+            <option value="50">$50+</option>
+            <option value="100">$100+</option>
+            <option value="150">$150+</option>
+          </select>
+          <select id="f-poster" aria-label="Poster type">
+            <option value="">Orgs & businesses</option>
+            <option value="Student org">Student orgs</option>
+            <option value="Local business">Local businesses</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="f-reset">Reset</button>
+        </div>
+        <div class="cat-pills" id="cat-pills"></div>
+        <p class="result-count muted" id="result-count"></p>
+        <div class="grid" id="gig-grid"></div>
+        <div class="empty" id="gig-empty" hidden>
+          <p><strong>No gigs match those filters.</strong></p>
+          <button class="btn btn-ghost btn-sm" id="f-reset-2">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POST -->
+    <section class="view" data-view="post" hidden>
+      <div class="container page">
+        <div class="page-head">
+          <div>
+            <h1>Post a task</h1>
+            <p class="muted">Tell us what you need. The assistant drafts the posting and you edit before submitting.</p>
+          </div>
+        </div>
+        <ol class="stepper" id="stepper">
+          <li class="on"><span>1</span> Describe</li>
+          <li><span>2</span> Review draft</li>
+          <li><span>3</span> Submitted</li>
+        </ol>
+
+        <!-- step 1 -->
+        <form class="card form" id="post-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-poster">Who's posting?</label>
+              <input id="p-poster" required placeholder="e.g. GT Hiking Club, Bearings Bike Shop" maxlength="60">
+            </div>
+            <div class="field">
+              <span class="label">Poster type</span>
+              <div class="seg" role="radiogroup">
+                <label><input type="radio" name="ptype" value="Student org" checked><span>Student org</span></label>
+                <label><input type="radio" name="ptype" value="Local business"><span>Local business</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-cat">Category</label>
+            <div class="cat-choice" id="p-cat"></div>
+          </div>
+          <div class="field">
+            <label for="p-desc">What do you need help with?</label>
+            <textarea id="p-desc" rows="4" required maxlength="600" placeholder="e.g. Need two people to set up tables and chairs for our spring mixer, then break down after."></textarea>
+            <div class="hint-row"><span class="hint">No names, phone numbers, or personal details, please.</span><span class="hint" id="desc-count">0/600</span></div>
+          </div>
+          <div class="field-row three">
+            <div class="field">
+              <label for="p-date">Date</label>
+              <input id="p-date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="p-hours">Hours (approx.)</label>
+              <input id="p-hours" type="number" min="1" max="12" step="0.5" value="3" required>
+            </div>
+            <div class="field">
+              <label for="p-people">Students needed</label>
+              <input id="p-people" type="number" min="1" max="6" value="1" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-where">Where</label>
+              <input id="p-where" required placeholder="e.g. Student Center, Tech Square" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="p-budget">Your budget per student (optional)</label>
+              <div class="prefix"><span>$</span><input id="p-budget" type="number" min="0" step="5" placeholder="Let us suggest"></div>
+            </div>
+          </div>
+          <p class="form-error" id="form-error" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="fill-example">Fill an example</button>
+            <button type="submit" class="btn btn-primary btn-lg">Draft my posting <span aria-hidden="true">✦</span></button>
+          </div>
+        </form>
+
+        <!-- step 2 -->
+        <div class="draft-wrap" id="draft-wrap" hidden>
+          <div class="card draft">
+            <div class="draft-head">
+              <span class="pill pill-violet">✦ Assistant draft</span>
+              <span class="muted" id="draft-status">Writing…</span>
+            </div>
+            <label class="sr-only" for="d-title">Title</label>
+            <input class="draft-title" id="d-title" value="">
+            <p class="muted draft-meta" id="d-meta"></p>
+            <label class="sr-only" for="d-body">Description</label>
+            <textarea class="draft-body" id="d-body" rows="6"></textarea>
+            <div class="chips" id="d-skills"></div>
+          </div>
+          <aside class="draft-side">
+            <div class="card">
+              <h3 class="card-title">Suggested pay</h3>
+              <p class="pay-big" id="d-pay">–</p>
+              <p class="muted small" id="d-pay-note"></p>
+              <p class="fineprint">Demo estimate from a placeholder rate table, not a wage recommendation.</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Proposed match</h3>
+              <div id="d-match"></div>
+              <p class="fineprint">Our team reviews this before anyone is introduced.</p>
+            </div>
+            <div class="draft-actions">
+              <button class="btn btn-ghost" id="back-edit">← Edit details</button>
+              <button class="btn btn-primary" id="submit-post">Submit for review</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- step 3 -->
+        <div class="card done" id="done" hidden>
+          <div class="done-icon">✓</div>
+          <h2>Sent for company review</h2>
+          <p class="muted">Your posting and proposed match are in the review queue. Once it is approved, the gig goes live on the board.</p>
+          <div class="hero-actions center">
+            <a class="btn btn-primary" href="#review">Open company review</a>
+            <button class="btn btn-ghost" id="post-another">Post another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEW -->
+    <section class="view" data-view="review" hidden>
+      <div class="container page">
+        <div class="page-head">
+          <div>
+            <h1>Company review</h1>
+            <p class="muted">Every AI draft and proposed match waits here for approval. Each decision is logged with who and when.</p>
+          </div>
+          <div class="field compact">
+            <label for="reviewer">Reviewing as</label>
+            <select id="reviewer">
+              <option>Liam</option><option>Arushi</option><option>Cooper</option>
+            </select>
+          </div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab on" data-tab="pending">Pending <span id="t-pending">0</span></button>
+          <button role="tab" class="tab" data-tab="approved">Approved <span id="t-approved">0</span></button>
+          <button role="tab" class="tab" data-tab="declined">Declined <span id="t-declined">0</span></button>
+        </div>
+        <div class="review-list" id="review-list"></div>
+        <div class="empty" id="review-empty" hidden>
+          <p><strong>Nothing here yet.</strong></p>
+          <p class="muted">Submit a task from <a class="link" href="#post">Post a task</a> to see it land here.</p>
+        </div>
+        <div class="reset-demo"><button class="btn btn-ghost btn-sm" id="reset-demo">Reset demo data</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- gig drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-labelledby="dr-title">
+    <button class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#home"><span class="brand-mark">SQ</span><span class="brand-word">Side Quest</span></a>
+        <p class="muted small">One-time help for Georgia Tech orgs and nearby businesses.</p>
+      </div>
+      <nav class="footer-links">
+        <a href="#gigs">Find a gig</a><a href="#post">Post a task</a><a href="#review">Company review</a>
+      </nav>
+      <p class="muted small">MGT 4803-D class project · Demo only</p>
+    </div>
+  </footer>
+</body>
+</html>
